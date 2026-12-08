@@ -111,6 +111,8 @@ wait_for_health report-portal 60
 log "Установка production scripts"
 install -m 0755 "$ROOT/deploy/arvento-sync-and-cache.sh" \
     /usr/local/sbin/arvento-sync-and-cache
+install -m 0755 "$ROOT/deploy/arvento-history-guard.sh" \
+    /usr/local/sbin/arvento-history-guard
 install -m 0755 "$ROOT/deploy/arvento-efficiency-cache-warmup.sh" \
     /usr/local/sbin/arvento-efficiency-cache-warmup
 install -m 0755 "$ROOT/deploy/arvento-backup.sh" \
@@ -148,6 +150,8 @@ for raw_line in path.read_text(encoding="utf-8").splitlines():
 
 result = {
     "ARVENTO_ROOT": root,
+    "HISTORY_GUARD_LOOKBACK_DAYS": values.get("HISTORY_GUARD_LOOKBACK_DAYS", "3"),
+    "HISTORY_GUARD_TIMEOUT_SECONDS": values.get("HISTORY_GUARD_TIMEOUT_SECONDS", "5400"),
     "PIPELINE_INTRADAY_TIMEOUT_SECONDS": values.get(
         "PIPELINE_INTRADAY_TIMEOUT_SECONDS", "2700"
     ),
@@ -218,6 +222,7 @@ docker compose \
 
 systemctl daemon-reload
 systemctl reset-failed \
+    arvento-history-guard.service \
     arvento-intraday-pipeline.service \
     arvento-nightly-correction.service \
     arvento-backup.service \
@@ -226,6 +231,7 @@ systemctl reset-failed \
 if [[ "$ENABLE_TIMERS" == "1" ]]; then
     log "Включение systemd timers"
     systemctl enable --now \
+        arvento-history-guard.timer \
         arvento-intraday-pipeline.timer \
         arvento-nightly-correction.timer \
         arvento-backup.timer

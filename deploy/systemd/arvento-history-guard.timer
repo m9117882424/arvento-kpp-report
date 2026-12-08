@@ -1,0 +1,12 @@
+[Unit]
+Description=Check each Arvento roster vehicle after nightly loading
+
+[Timer]
+OnCalendar=*-*-* 01:10:00 Europe/Istanbul
+Persistent=true
+AccuracySec=1min
+RandomizedDelaySec=0
+Unit=arvento-history-guard.service
+
+[Install]
+WantedBy=timers.target

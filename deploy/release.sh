@@ -13,6 +13,7 @@ SMOKE_SCRIPT="${ARVENTO_SMOKE_SCRIPT:-$ROOT/deploy/post-deploy-smoke.sh}"
 PYTHON_BIN="${ARVENTO_PYTHON_BIN:-python3}"
 TIMESTAMP="$(date '+%Y%m%d_%H%M%S')"
 TIMERS=(
+    arvento-history-guard.timer
     arvento-intraday-pipeline.timer
     arvento-nightly-correction.timer
     arvento-backup.timer
@@ -67,6 +68,7 @@ snapshot_host_files() {
     install -d -m 0700 "$STATE_DIR/usr-local-sbin" "$STATE_DIR/systemd"
     for path in \
         "$SBIN_DIR/arvento-sync-and-cache" \
+        "$SBIN_DIR/arvento-history-guard" \
         "$SBIN_DIR/arvento-backup" \
         "$SBIN_DIR/arvento-healthcheck" \
         "$SBIN_DIR/arvento-post-deploy-smoke" \

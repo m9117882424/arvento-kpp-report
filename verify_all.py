@@ -29,6 +29,7 @@ RUNTIME_CHECKS = (
     "verify_left_turn_runtime.py",
     "verify_kpp_preview.py",
     "verify_arvento_sync_batching.py",
+    "verify_arvento_history_guard.py",
     "verify_consolidated_time_logic.py",
     "verify_consolidated_mileage_logic.py",
     "verify_consolidated_performance.py",

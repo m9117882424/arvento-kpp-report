@@ -15,6 +15,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 
 REQUIRED_FILES = (
+    "arvento_history_guard.py",
+    "deploy/arvento-history-guard.sh",
+    "deploy/systemd/arvento-history-guard.service",
+    "deploy/systemd/arvento-history-guard.timer",
     ".dockerignore",
     ".env.server.example",
     "Dockerfile.server",
